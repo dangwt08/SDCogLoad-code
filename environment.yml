@@ -1,0 +1,39 @@
+name: sdcogload
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - pandas>=2.0
+  - scipy>=1.11
+  - scikit-learn>=1.3
+  - xgboost>=2.0
+  - openpyxl
+  - matplotlib
+  - pip
+  - pip:
+      - av>=12
+      - opencv-python>=4.8
+      - mediapipe>=0.10
+      - onnxruntime>=1.16
+      - shap
+      - statsmodels
+      - pingouin
+
+# Notes
+#
+# 1. The rPPG extractor used for this release is the FacePhys model distributed with
+#    open-rppg (https://github.com/jdh-algo/open-rppg). It is not on PyPI; install it from
+#    that repository after creating the environment above.
+#
+# 2. Action units were produced with OpenFace 2.2 (FeatureExtraction), a standalone binary
+#    that is not a Python package: https://github.com/TadasBaltrusaitis/OpenFace
+#
+# 3. On a Windows machine with a Chinese locale, set PYTHONUTF8=1 before running any of the
+#    pipeline scripts. Without it, Python decodes child-process output as GBK and the
+#    pipeline fails with UnicodeDecodeError as soon as a script prints a non-ASCII message:
+#
+#        set PYTHONUTF8=1
+#
+#    This is an environment property, not a property of the data.
